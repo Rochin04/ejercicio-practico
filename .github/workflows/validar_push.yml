@@ -6,9 +6,6 @@ on:
     - feature/*
     - bugfix/*
     - hotfix/*
-    branches-ignore:
-    - 'main'
-    - 'master'
 
 jobs:
   build:
