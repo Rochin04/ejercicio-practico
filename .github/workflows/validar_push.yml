@@ -1,0 +1,25 @@
+name: Validar Push
+
+on: 
+  push:
+    branches:
+      - feature/*
+      - bugfix/*
+      - hotfix/*
+    branches-ignore:
+      - 'main'
+      - 'master'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        branch: ["feature","bugfix","hotfix"]
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+      - name: Branch Validation
+        # Solo se ejecuta si el nombre de la rama actual comienza con el valor de la matriz
+        if: startsWith(github.ref_name, matrix.branch)
+        run: echo "Validado, estás en la rama: ${{ github.ref_name }}"

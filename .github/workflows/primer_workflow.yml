@@ -1,0 +1,12 @@
+name: CI Simple
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout codigo
+        uses: actions/checkout@v3
+      - name: Ejecutar script
+        run: echo 'hola desde github actions'
